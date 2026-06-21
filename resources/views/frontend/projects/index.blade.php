@@ -1,0 +1,11 @@
+@extends('layouts.frontend')
+@section('title','Proyek — PORTOFOLIOKU')
+@section('description','Daftar proyek teknologi, IoT, embedded system, dan web development.')
+@section('content')
+<section class="mx-auto max-w-7xl px-4 py-20 lg:px-8">
+<p class="text-sm font-bold uppercase tracking-[.25em] text-cyan-400">Portofolio</p><h1 class="mt-3 text-4xl font-black text-white">Daftar Proyek</h1>
+<form method="GET" class="mt-8 grid gap-3 sm:grid-cols-[1fr_220px_auto]"><input name="q" value="{{ request('q') }}" placeholder="Cari proyek..." class="rounded-xl border border-white/10 bg-slate-900 px-4 py-3"><select name="category" class="rounded-xl border border-white/10 bg-slate-900 px-4 py-3"><option value="">Semua kategori</option>@foreach($categories as $category)<option value="{{ $category->slug }}" @selected(request('category')===$category->slug)>{{ $category->name }}</option>@endforeach</select><button class="rounded-xl bg-cyan-400 px-5 py-3 font-bold text-slate-950">Cari</button></form>
+<div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">@forelse($projects as $project)<article class="group overflow-hidden rounded-2xl border border-white/10 bg-slate-900"><a href="{{ route('projects.show',$project) }}"><div class="aspect-video overflow-hidden bg-slate-800">@if($project->thumbnail)<img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">@endif</div><div class="p-5"><p class="text-xs uppercase tracking-wider text-cyan-400">{{ $project->category?->name ?? 'Proyek' }}</p><h2 class="mt-2 text-xl font-bold text-white">{{ $project->title }}</h2><p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{{ $project->short_description }}</p><div class="mt-4 flex flex-wrap gap-2">@foreach(array_slice($project->technologies ?? [],0,4) as $technology)<span class="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-300">{{ $technology }}</span>@endforeach</div></div></a></article>@empty<p class="text-slate-500">Proyek tidak ditemukan.</p>@endforelse</div>
+<div class="mt-8">{{ $projects->links() }}</div>
+</section>
+@endsection

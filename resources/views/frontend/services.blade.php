@@ -1,0 +1,5 @@
+@extends('layouts.frontend')
+@section('title','Layanan — PORTOFOLIOKU')
+@section('content')
+<section class="mx-auto max-w-7xl px-4 py-20 lg:px-8"><p class="text-sm font-bold uppercase tracking-[.25em] text-violet-400">Kolaborasi</p><h1 class="mt-3 text-4xl font-black text-white">Layanan</h1><p class="mt-5 max-w-2xl text-lg text-slate-400">Layanan teknologi yang dapat disesuaikan dengan kebutuhan proyek Anda.</p><div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">@forelse($services as $service)<article class="rounded-2xl border border-white/10 bg-white/[.03] p-6"><div class="text-3xl">{{ $service->icon }}</div><h2 class="mt-4 text-xl font-bold text-white">{{ $service->name }}</h2><p class="mt-3 leading-7 text-slate-400">{{ $service->short_description }}</p>@if($service->starting_price)<p class="mt-5 text-sm text-cyan-400">Mulai Rp {{ number_format($service->starting_price,0,',','.') }}</p>@endif</article>@empty<p class="text-slate-500">Belum ada layanan.</p>@endforelse</div></section>
+@endsection

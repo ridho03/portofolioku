@@ -1,0 +1,5 @@
+@extends('layouts.frontend')
+@section('title','Pengalaman — PORTOFOLIOKU')
+@section('content')
+<section class="mx-auto max-w-5xl px-4 py-20 lg:px-8"><p class="text-sm font-bold uppercase tracking-[.25em] text-cyan-400">Karier</p><h1 class="mt-3 text-4xl font-black text-white">Pengalaman</h1><div class="relative mt-12 grid gap-6 border-l border-white/10 pl-8">@forelse($experiences as $item)<article class="relative rounded-2xl border border-white/10 bg-white/[.03] p-6 before:absolute before:-left-[2.55rem] before:top-7 before:h-4 before:w-4 before:rounded-full before:bg-cyan-400"><p class="text-sm text-cyan-400">{{ $item->start_date?->format('M Y') }} — {{ $item->is_current ? 'Sekarang' : $item->end_date?->format('M Y') }}</p><h2 class="mt-2 text-xl font-bold text-white">{{ $item->position }}</h2><p class="mt-1 text-slate-300">{{ $item->company_name }} @if($item->location)· {{ $item->location }}@endif</p><p class="mt-4 whitespace-pre-line leading-7 text-slate-400">{{ $item->description }}</p></article>@empty<p class="text-slate-500">Belum ada data pengalaman.</p>@endforelse</div></section>
+@endsection

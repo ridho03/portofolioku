@@ -1,0 +1,5 @@
+@extends('layouts.frontend')
+@section('title','Pendidikan — PORTOFOLIOKU')
+@section('content')
+<section class="mx-auto max-w-5xl px-4 py-20 lg:px-8"><p class="text-sm font-bold uppercase tracking-[.25em] text-violet-400">Akademik</p><h1 class="mt-3 text-4xl font-black text-white">Pendidikan</h1><div class="mt-12 grid gap-6">@forelse($educations as $item)<article class="rounded-2xl border border-white/10 bg-white/[.03] p-6"><div class="flex flex-col justify-between gap-3 sm:flex-row"><div><h2 class="text-xl font-bold text-white">{{ $item->institution_name }}</h2><p class="mt-1 text-cyan-400">{{ $item->degree }}{{ $item->field_of_study ? ' — '.$item->field_of_study : '' }}</p></div><p class="text-sm text-slate-500">{{ $item->start_year }} — {{ $item->is_current ? 'Sekarang' : $item->end_year }}</p></div><p class="mt-4 whitespace-pre-line leading-7 text-slate-400">{{ $item->description }}</p></article>@empty<p class="text-slate-500">Belum ada data pendidikan.</p>@endforelse</div></section>
+@endsection

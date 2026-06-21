@@ -1,0 +1,10 @@
+{
+  "name": "PORTOFOLIOKU",
+  "short_name": "PORTOFOLIOKU",
+  "description": "Website portofolio profesional bidang teknologi dan IoT.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": []
+}

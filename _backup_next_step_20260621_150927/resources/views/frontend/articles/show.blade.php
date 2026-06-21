@@ -1,0 +1,8 @@
+@extends('layouts.frontend')
+@section('title',($article->meta_title ?: $article->title).' — PORTOFOLIOKU')
+@section('description',$article->meta_description ?: $article->excerpt)
+@if($article->thumbnail) @section('og_image',asset('storage/'.$article->thumbnail)) @endif
+@section('content')
+<article class="mx-auto max-w-4xl px-4 py-16 lg:px-8"><a href="{{ route('articles.index') }}" class="text-sm text-cyan-400">← Kembali ke artikel</a><p class="mt-8 text-sm uppercase tracking-[.2em] text-cyan-400">{{ $article->category?->name }}</p><h1 class="mt-3 text-4xl font-black leading-tight text-white sm:text-5xl">{{ $article->title }}</h1><p class="mt-5 text-sm text-slate-500">{{ $article->published_at?->format('d M Y') }} · {{ $article->author?->name }} · {{ $article->view_count }} kali dilihat</p>@if($article->thumbnail)<img src="{{ asset('storage/'.$article->thumbnail) }}" alt="{{ $article->title }}" class="mt-10 aspect-video w-full rounded-3xl object-cover">@endif<div class="prose prose-invert prose-lg mt-10 max-w-none whitespace-pre-line leading-8">{{ $article->content }}</div>
+@if($related->isNotEmpty())<section class="mt-16 border-t border-white/10 pt-10"><h2 class="text-2xl font-bold text-white">Artikel Terkait</h2><div class="mt-6 grid gap-4 md:grid-cols-3">@foreach($related as $item)<a href="{{ route('articles.show',$item) }}" class="rounded-2xl border border-white/10 p-5 hover:border-cyan-400"><h3 class="font-bold text-white">{{ $item->title }}</h3><p class="mt-2 line-clamp-2 text-sm text-slate-400">{{ $item->excerpt }}</p></a>@endforeach</div></section>@endif</article>
+@endsection

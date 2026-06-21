@@ -1,0 +1,17 @@
+@extends('layouts.frontend')
+@section('title', ($project->meta_title ?: $project->title).' — PORTOFOLIOKU')
+@section('description',$project->meta_description ?: $project->short_description)
+@if($project->thumbnail) @section('og_image',asset('storage/'.$project->thumbnail)) @endif
+@section('content')
+<section class="mx-auto max-w-6xl px-4 py-16 lg:px-8">
+<a href="{{ route('projects.index') }}" class="text-sm text-cyan-400">← Kembali ke proyek</a>
+<div class="mt-6 grid gap-8 lg:grid-cols-[1fr_320px]">
+<div><p class="text-sm uppercase tracking-[.25em] text-cyan-400">{{ $project->category?->name ?? 'Proyek' }}</p><h1 class="mt-3 text-4xl font-black text-white sm:text-5xl">{{ $project->title }}</h1><p class="mt-6 text-lg leading-8 text-slate-400">{{ $project->short_description }}</p></div>
+<aside class="rounded-2xl border border-white/10 bg-white/[.03] p-5"><dl class="grid gap-4 text-sm"><div><dt class="text-slate-500">Tahun</dt><dd class="mt-1 text-white">{{ $project->project_year ?? '—' }}</dd></div><div><dt class="text-slate-500">Status</dt><dd class="mt-1 text-white">{{ ucfirst($project->project_status) }}</dd></div>@if($project->client_name)<div><dt class="text-slate-500">Klien</dt><dd class="mt-1 text-white">{{ $project->client_name }}</dd></div>@endif</dl><div class="mt-6 flex flex-wrap gap-3">@if($project->demo_url)<a href="{{ $project->demo_url }}" target="_blank" rel="noopener" class="rounded-xl bg-cyan-400 px-4 py-2 font-bold text-slate-950">Lihat Demo</a>@endif @if($project->repository_url)<a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="rounded-xl border border-white/10 px-4 py-2">GitHub</a>@endif</div></aside>
+</div>
+@if($project->thumbnail)<img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" class="mt-10 aspect-video w-full rounded-3xl object-cover">@endif
+<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_260px]"><article class="whitespace-pre-line text-lg leading-8 text-slate-300">{{ $project->full_description }}</article><aside><h2 class="font-bold text-white">Teknologi</h2><div class="mt-4 flex flex-wrap gap-2">@foreach($project->technologies ?? [] as $technology)<span class="rounded-full border border-white/10 px-3 py-1 text-sm">{{ $technology }}</span>@endforeach</div></aside></div>
+@if($project->images->isNotEmpty())<div class="mt-14"><h2 class="text-2xl font-bold text-white">Galeri Proyek</h2><div class="mt-6 grid gap-5 sm:grid-cols-2">@foreach($project->images as $image)<figure><img src="{{ asset('storage/'.$image->image_path) }}" alt="{{ $image->alt_text ?: $project->title }}" loading="lazy" class="aspect-video w-full rounded-2xl object-cover">@if($image->caption)<figcaption class="mt-2 text-sm text-slate-500">{{ $image->caption }}</figcaption>@endif</figure>@endforeach</div></div>@endif
+@if($related->isNotEmpty())<div class="mt-16 border-t border-white/10 pt-10"><h2 class="text-2xl font-bold text-white">Proyek Terkait</h2><div class="mt-6 grid gap-5 md:grid-cols-3">@foreach($related as $item)<a href="{{ route('projects.show',$item) }}" class="rounded-2xl border border-white/10 p-5 hover:border-cyan-400"><h3 class="font-bold text-white">{{ $item->title }}</h3><p class="mt-2 line-clamp-2 text-sm text-slate-400">{{ $item->short_description }}</p></a>@endforeach</div></div>@endif
+</section>
+@endsection
